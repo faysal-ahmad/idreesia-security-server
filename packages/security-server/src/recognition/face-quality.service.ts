@@ -45,9 +45,11 @@ const CONTRAST_MAX_STDDEV = 40;
 // Pose, from the 5 landmarks. Roll is ignored: alignment rotates it away before embedding.
 // Yaw: nose offset from the eye midpoint along the eye line, as a fraction of eye distance.
 const YAW_MAX_RATIO = 0.35;
-// Pitch: (eyes -> nose) / (eyes -> mouth) perpendicular to the eye line. 0.49 is the ratio in
-// SFace's own frontal alignment target (DST_POINTS in face-recognition.service.ts).
-const PITCH_FRONTAL_RATIO = 0.49;
+// Pitch: (eyes -> nose) / (eyes -> mouth) perpendicular to the eye line. 0.555 is the median
+// ratio YuNet measured on 299 frontal registration photos (middle 90%: 0.50-0.615). SFace's
+// alignment target (DST_POINTS in face-recognition.service.ts) has 0.49, but YuNet places the
+// nose tip lower on real faces, so that value marked a third of frontal faces as turned away.
+const PITCH_FRONTAL_RATIO = 0.555;
 const PITCH_MAX_DEVIATION = 0.2;
 // A signal below this adds its reason.
 const REASON_THRESHOLD = 0.5;
